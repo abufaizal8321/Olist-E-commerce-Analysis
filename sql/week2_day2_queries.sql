@@ -44,7 +44,7 @@ HAVING COUNT(*) >= 500
 ORDER BY freight_pct_of_price DESC
 LIMIT 10;
 
-# In furnitue_living_room, shipping costs 26.11% of the item price.
+# In furniture_living_room, shipping costs 26.11% of the item price.
 # Low-priced categories carry a higher freight burden.
 
 SELECT customer_state,

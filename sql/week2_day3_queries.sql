@@ -6,6 +6,8 @@ SELECT DATE_FORMAT(order_purchase_timestamp, '%Y-%m') AS month,
 FROM master_sql
 WHERE price IS NOT NULL
   AND order_status NOT IN ('canceled', 'unavailable')
+  AND order_purchase_timestamp >= '2017-01-01'
+  AND order_purchase_timestamp < '2018-09-01'
 GROUP BY month
 ORDER BY month;
 
@@ -17,6 +19,8 @@ WITH monthly AS (
     FROM master_sql
     WHERE price IS NOT NULL
       AND order_status NOT IN ('canceled', 'unavailable')
+      AND order_purchase_timestamp >= '2017-01-01'
+      AND order_purchase_timestamp < '2018-09-01'
     GROUP BY month
 )
 SELECT month,
@@ -27,7 +31,7 @@ SELECT month,
 FROM monthly
 ORDER BY month;
 
-# The biggest monthly jump was 1101718.99% in [2017-01]. [2016-12] was the first month with a decline.
+# The biggest monthly jump was 103.97% in [2017-02]. [2017-04] was the first month with a decline.
 
 WITH monthly AS (
     SELECT DATE_FORMAT(order_purchase_timestamp, '%Y-%m') AS month,

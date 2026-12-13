@@ -75,8 +75,8 @@ SELECT COUNT(*) AS delivered_orders,
        ROUND(AVG(DATEDIFF(delivered_date, estimated_date)), 1) AS avg_days_vs_estimate
 FROM order_level;
 
-# 8.11% of delivered orders arrived after the estimated date.
-# On average, orders arrive 12.5 days after the estimate.
+# Orders take about 12.5 days to arrive,
+# roughly [ ] days earlier than the estimate. Still, 8.11% arrive late.
 
 WITH order_level AS (
     SELECT order_id,
